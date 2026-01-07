@@ -1,0 +1,397 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fdf6f8, #fce4ec);
+    color: #333;
+}
+
+header {
+    background: #b76e79;
+    padding: 15px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    background: white;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+.menu {
+    display: none;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+h1, h2 {
+    color: #b76e79;
+    margin-bottom: 20px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #f3c6cf;
+    border-radius: 50%;
+    top: -120px;
+    right: -120px;
+    z-index: -1;
+}
+
+
+.hero img {
+    width: 340px;              
+    height: 340px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* ABOUT VIDEO */
+.about-layout {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.about-video video {
+    width: 280px;
+    border-radius: 20px;
+}
+
+.about-details{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:25px;
+}
+
+.info-box{
+    border:2px dashed #7a6cff; /* boleh tukar dashed → solid */
+    padding:20px;
+    border-radius:15px;
+    background:white;
+}
+
+.info-box h3{
+    margin-bottom:10px;
+    color:#7a6cff;
+}
+
+.info-box p{
+    line-height:1.7;
+}
+
+.favorite-grid{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:25px;
+}
+
+.music-box audio{
+    width:100%;
+    margin-top:10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+}
+
+th {
+    background: #b76e79;
+    color: white;
+}
+
+tr {
+    background: white;
+    transition: 0.3s;
+}
+
+tr:hover {
+    background: #f3c6cf;
+}
+
+.edu-box{
+    max-width:700px;
+    margin:40px auto 20px;
+    padding:20px 25px;
+    border:2px solid #cfc9ff;
+    border-radius:10px;
+    background:#ffffff;
+    color:#444;
+    line-height:1.8;
+    text-align:left;
+}
+
+.gallery {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup img {
+    width: 80%;
+    max-width: 400px;
+    border-radius: 20px;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    background: #b76e79;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #b76e79;
+        flex-direction: column;
+        display: none;
+        text-align: center;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .gallery {
+        column-count: 1;
+    }
+@media (max-width: 768px) {
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero img {
+        width: 260px;
+        height: 260px;
+        margin-bottom: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .btn-explore {
+        margin: 20px auto 0;
+    }
+
+.info-box{
+    border:2px dashed #c4b5fd;
+    transition:0.3s;
+}
+
+.info-box:hover{
+    background:#f3f0ff;
+    transform:translateY(2px);
+}
+
+.favorite-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:25px;
+    align-items:stretch;
+}
+
+.info-box{
+    border:2px dashed #c4b5fd;
+    padding:20px;
+    border-radius:15px;
+    background:white;
+    display:flex;
+    flex-direction:column;
+}
+
+.img-box{
+    width:100%;
+    height:180px;          
+    overflow:hidden;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+.img-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;     
+    display:block;
+}
+.favorites{
+    padding:40px 0;
+}
+
+.favorite-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:30px;
+    max-width:700px;
+}
+
+.fav-card{
+    border:2px dashed #c4b5fd;
+    padding:15px;
+    border-radius:15px;
+    background:#fff;
+    text-align:center;
+}
+
+.fav-card img{
+    width:100%;
+    height:160px;          
+    object-fit:cover;      
+    border-radius:12px;
+    margin-top:10px;
+}
+
+.music-list audio{
+    margin-top:10px;
+    width:50%;
+}
+.footer-box{
+    max-width:900px;
+    margin:60px auto 30px;
+    padding:25px;
+    border:2px solid #cfc9ff;
+    border-radius:15px;
+    background:#ffffff;
+    text-align:center;
+    color:#555;
+    font-size:14px;
+}
+
+
+
+}
